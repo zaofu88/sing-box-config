@@ -622,7 +622,7 @@
   "http_clients": [
     {
       "tag": "rule_set_http",
-      "detour": "proxy"
+      "detour": "SG-jgw tuic"
     }
   ]
 }
