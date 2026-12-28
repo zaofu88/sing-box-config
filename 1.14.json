@@ -617,7 +617,8 @@
   },
   "http_clients": [
     {
-      "tag": "rs-http"
+      "tag": "rs-http",
+      "detour": "SG-jgw tuic"
     }
   ],
   "experimental": {
