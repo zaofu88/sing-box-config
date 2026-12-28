@@ -621,7 +621,8 @@
   },
   "http_clients": [
     {
-      "tag": "rule_set_http"
+      "tag": "rule_set_http",
+      "detour": "proxy"
     }
   ]
 }
