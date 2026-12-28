@@ -17,9 +17,18 @@
         "type": "fakeip",
         "inet4_range": "198.18.0.0/15",
         "inet6_range": "fc00::/18"
+      },
+      {
+        "tag": "local",
+        "type": "local"
       }
     ],
     "rules": [
+      {
+        "rule_set": "private_domain",
+        "action": "route",
+        "server": "local"
+      },
       {
         "clash_mode": "Direct",
         "action": "route",
@@ -28,7 +37,8 @@
       {
         "clash_mode": "Global",
         "action": "route",
-        "server": "fakeip"
+        "server": "fakeip",
+        "query_type": ["A", "AAAA"]
       },
       {
         "rule_set": "cn_domain",
@@ -36,10 +46,7 @@
         "server": "ali"
       },
       {
-        "query_type": [
-          "A",
-          "AAAA"
-        ],
+        "query_type": ["A", "AAAA"],
         "action": "route",
         "server": "fakeip",
         "rewrite_ttl": 1
@@ -57,12 +64,7 @@
     "rules": [
       {
         "action": "sniff",
-        "sniffer": [
-          "http",
-          "tls",
-          "quic",
-          "dns"
-        ],
+        "sniffer": ["http", "tls", "quic", "dns"],
         "timeout": "500ms"
       },
       {
@@ -84,6 +86,11 @@
         "outbound": "direct"
       },
       {
+        "rule_set": "private_domain",
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
         "clash_mode": "Global",
         "action": "route",
         "outbound": "GLOBAL"
@@ -94,30 +101,32 @@
         "outbound": "direct"
       },
       {
+        "rule_set": "ai_domain",
+        "action": "route",
+        "outbound": "ai"
+      },
+      {
+        "rule_set": "xunlei_domain",
+        "action": "route",
+        "outbound": "xunlei"
+      },
+      {
+        "rule_set": "emby_domain",
+        "action": "route",
+        "outbound": "emby"
+      },
+      {
         "rule_set": "spotify_domain",
         "action": "route",
         "outbound": "spotify"
       },
       {
-        "rule_set": [
-          "disney_domain",
-          "netflix_domain",
-          "amazon_domain",
-          "bahamut_domain",
-          "hulu_domain",
-          "hbo_domain"
-        ],
+        "rule_set": ["disney_domain", "netflix_domain", "amazon_domain", "bahamut_domain", "hulu_domain", "hbo_domain"],
         "action": "route",
         "outbound": "streaming"
       },
       {
-        "rule_set": [
-          "instagram_domain",
-          "facebook_domain",
-          "twitter_domain",
-          "tiktok_domain",
-          "linkedin_domain"
-        ],
+        "rule_set": ["instagram_domain", "facebook_domain", "twitter_domain", "tiktok_domain", "linkedin_domain"],
         "action": "route",
         "outbound": "Social"
       },
@@ -142,11 +151,6 @@
         "outbound": "google"
       },
       {
-        "rule_set": "ai_domain",
-        "action": "route",
-        "outbound": "ai"
-      },
-      {
         "rule_set": "cn_domain",
         "action": "route",
         "outbound": "direct"
@@ -155,16 +159,6 @@
         "rule_set": "apple_domain",
         "action": "route",
         "outbound": "apple"
-      },
-      {
-        "rule_set": "xunlei_domain",
-        "action": "route",
-        "outbound": "xunlei"
-      },
-      {
-        "rule_set": "emby_domain",
-        "action": "route",
-        "outbound": "emby"
       },
       {
         "rule_set": "telegram_domain",
@@ -178,6 +172,11 @@
       },
       {
         "action": "resolve"
+      },
+      {
+        "ip_is_private": true,
+        "action": "route",
+        "outbound": "direct"
       },
       {
         "rule_set": "telegram_ip",
@@ -196,6 +195,12 @@
       }
     ],
     "rule_set": [
+      {
+        "tag": "private_domain",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://js.zaofu.gv.uy/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/private.srs"
+      },
       {
         "tag": "microsoft_domain",
         "type": "remote",
@@ -368,6 +373,12 @@
         "sg-auto",
         "us",
         "us-auto",
+        "de",
+        "de-auto",
+        "tw",
+        "tw-auto",
+        "jp",
+        "jp-auto",
         "all",
         "all-auto",
         "direct"
@@ -377,86 +388,31 @@
     {
       "tag": "github",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "hk-auto"
     },
     {
       "tag": "microsoft",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "hk-auto"
     },
     {
       "tag": "apple",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "direct"
     },
     {
       "tag": "telegram",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "sg-auto"
     },
     {
       "tag": "spotify",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "us-auto"
     },
     {
@@ -481,119 +437,43 @@
     {
       "tag": "streaming",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "hk-auto"
     },
     {
       "tag": "Social",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "sg-auto"
     },
     {
       "tag": "youtube",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "proxy"
     },
     {
       "tag": "google",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "hk-auto"
     },
     {
       "tag": "ai",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "sg-auto"
     },
     {
       "tag": "xunlei",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "direct"
     },
     {
       "tag": "final",
       "type": "selector",
-      "outbounds": [
-        "proxy",
-        "direct",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["proxy", "direct", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "proxy"
     },
     {
@@ -635,80 +515,55 @@
       "tag": "hk-auto",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "de-auto",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "tw-auto",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "jp-auto",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "sg-auto",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "us-auto",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "all-auto",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "GLOBAL",
       "type": "selector",
-      "outbounds": [
-        "direct",
-        "proxy",
-        "hk",
-        "hk-auto",
-        "sg",
-        "sg-auto",
-        "us",
-        "us-auto",
-        "all",
-        "all-auto"
-      ],
+      "outbounds": ["direct", "proxy", "hk", "hk-auto", "sg", "sg-auto", "us", "us-auto", "all", "all-auto"],
       "default": "proxy"
     },
     {
@@ -726,11 +581,7 @@
     {
       "type": "tun",
       "tag": "tun",
-      "address": [
-        "172.18.0.1/30",
-        "fdfe:dcba:9876::1/126"
-      ],
-      "mtu": 1500,
+      "address": ["172.18.0.1/30", "fdfe:dcba:9876::1/126"],
       "platform": {
         "http_proxy": {
           "enabled": true,
@@ -759,7 +610,8 @@
     },
     "cache_file": {
       "enabled": true,
-      "store_fakeip": true
+      "store_fakeip": true,
+      "store_dns": true
     }
   },
   "log": {
@@ -769,8 +621,7 @@
   },
   "http_clients": [
     {
-      "tag": "rule_set_http",
-      "detour": "proxy"
+      "tag": "rule_set_http"
     }
   ]
 }
