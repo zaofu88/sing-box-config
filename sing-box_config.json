@@ -5,14 +5,8 @@
         "tag": "hosts_fix",
         "type": "hosts",
         "predefined": {
-          "dns.alidns.com": [
-            "223.5.5.5",
-            "223.6.6.6"
-          ],
-          "cloudflare-dns.com": [
-            "104.16.248.249",
-            "104.16.249.249"
-          ]
+          "dns.alidns.com": ["223.5.5.5", "223.6.6.6"],
+          "cloudflare-dns.com": ["104.16.248.249", "104.16.249.249"]
         }
       },
       {
@@ -46,23 +40,6 @@
     ],
     "rules": [
       {
-        "clash_mode": "全局直连",
-        "action": "route",
-        "server": "ali-doh"
-      },
-      {
-        "clash_mode": "全局代理",
-        "action": "route",
-        "server": "fakeip"
-      },
-      {
-        "rule_set": [
-          "geosite-geolocation-cn"
-        ],
-        "action": "route",
-        "server": "ali-doh"
-      },
-      {
         "domain_suffix": [
           "lancache.steamcontent.com",
           "10099.com.cn",
@@ -74,16 +51,30 @@
           "internal",
           "corp",
           "in-addr.arpa",
-          "ip6.arpa"
+          "ip6.arpa",
+          "home.arpa"
         ],
         "action": "route",
         "server": "local"
       },
       {
-        "query_type": [
-          "A",
-          "AAAA"
-        ],
+        "clash_mode": "全局直连",
+        "action": "route",
+        "server": "ali-doh"
+      },
+      {
+        "clash_mode": "全局代理",
+        "action": "route",
+        "server": "fakeip",
+        "query_type": ["A", "AAAA"]
+      },
+      {
+        "rule_set": ["geosite-geolocation-cn"],
+        "action": "route",
+        "server": "ali-doh"
+      },
+      {
+        "query_type": ["A", "AAAA"],
         "action": "route",
         "server": "fakeip",
         "rewrite_ttl": 1
@@ -117,45 +108,21 @@
     {
       "tag": "AI",
       "type": "selector",
-      "outbounds": [
-        "Proxy",
-        "🇭🇰 HongKong",
-        "🇺🇸 United States",
-        "🇸🇬 Singapore",
-        "🇩🇪 Germany",
-        "🇯🇵 Japan",
-        "🇹🇼 Taiwan"
-      ],
+      "outbounds": ["Proxy", "🇭🇰 HongKong", "🇺🇸 United States", "🇸🇬 Singapore", "🇩🇪 Germany", "🇯🇵 Japan", "🇹🇼 Taiwan"],
       "default": "🇸🇬 Singapore",
       "interrupt_exist_connections": true
     },
     {
       "tag": "YouTube",
       "type": "selector",
-      "outbounds": [
-        "Proxy",
-        "🇭🇰 HongKong",
-        "🇺🇸 United States",
-        "🇸🇬 Singapore",
-        "🇩🇪 Germany",
-        "🇯🇵 Japan",
-        "🇹🇼 Taiwan"
-      ],
+      "outbounds": ["Proxy", "🇭🇰 HongKong", "🇺🇸 United States", "🇸🇬 Singapore", "🇩🇪 Germany", "🇯🇵 Japan", "🇹🇼 Taiwan"],
       "default": "🇸🇬 Singapore",
       "interrupt_exist_connections": true
     },
     {
       "tag": "Google",
       "type": "selector",
-      "outbounds": [
-        "Proxy",
-        "🇭🇰 HongKong",
-        "🇺🇸 United States",
-        "🇸🇬 Singapore",
-        "🇩🇪 Germany",
-        "🇯🇵 Japan",
-        "🇹🇼 Taiwan"
-      ],
+      "outbounds": ["Proxy", "🇭🇰 HongKong", "🇺🇸 United States", "🇸🇬 Singapore", "🇩🇪 Germany", "🇯🇵 Japan", "🇹🇼 Taiwan"],
       "default": "🇭🇰 HongKong",
       "interrupt_exist_connections": true
     },
@@ -178,30 +145,14 @@
     {
       "tag": "Social",
       "type": "selector",
-      "outbounds": [
-        "Proxy",
-        "🇭🇰 HongKong",
-        "🇺🇸 United States",
-        "🇸🇬 Singapore",
-        "🇩🇪 Germany",
-        "🇯🇵 Japan",
-        "🇹🇼 Taiwan"
-      ],
+      "outbounds": ["Proxy", "🇭🇰 HongKong", "🇺🇸 United States", "🇸🇬 Singapore", "🇩🇪 Germany", "🇯🇵 Japan", "🇹🇼 Taiwan"],
       "default": "🇸🇬 Singapore",
       "interrupt_exist_connections": true
     },
     {
       "tag": "Telegram",
       "type": "selector",
-      "outbounds": [
-        "Proxy",
-        "🇭🇰 HongKong",
-        "🇺🇸 United States",
-        "🇸🇬 Singapore",
-        "🇩🇪 Germany",
-        "🇯🇵 Japan",
-        "🇹🇼 Taiwan"
-      ],
+      "outbounds": ["Proxy", "🇭🇰 HongKong", "🇺🇸 United States", "🇸🇬 Singapore", "🇩🇪 Germany", "🇯🇵 Japan", "🇹🇼 Taiwan"],
       "default": "🇸🇬 Singapore",
       "interrupt_exist_connections": true
     },
@@ -256,29 +207,14 @@
     {
       "tag": "Streaming",
       "type": "selector",
-      "outbounds": [
-        "Proxy",
-        "🇭🇰 HongKong",
-        "🇺🇸 United States",
-        "🇸🇬 Singapore",
-        "🇩🇪 Germany",
-        "🇯🇵 Japan",
-        "🇹🇼 Taiwan"
-      ],
+      "outbounds": ["Proxy", "🇭🇰 HongKong", "🇺🇸 United States", "🇸🇬 Singapore", "🇩🇪 Germany", "🇯🇵 Japan", "🇹🇼 Taiwan"],
       "default": "🇭🇰 HongKong",
       "interrupt_exist_connections": true
     },
     {
       "tag": "RuleSet",
       "type": "selector",
-      "outbounds": [
-        "🇭🇰 HongKong",
-        "🇸🇬 Singapore",
-        "🇩🇪 Germany",
-        "🇯🇵 Japan",
-        "🇺🇸 United States",
-        "🇹🇼 Taiwan"
-      ],
+      "outbounds": ["🇭🇰 HongKong", "🇸🇬 Singapore", "🇩🇪 Germany", "🇯🇵 Japan", "🇺🇸 United States", "🇹🇼 Taiwan"],
       "default": "🇭🇰 HongKong",
       "interrupt_exist_connections": true
     },
@@ -286,55 +222,43 @@
       "tag": "🇭🇰 HongKong",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "🇺🇸 United States",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "🇸🇬 Singapore",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "🇩🇪 Germany",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "🇯🇵 Japan",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     },
     {
       "tag": "🇹🇼 Taiwan",
       "type": "urltest",
       "outbounds": [],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "30m",
-      "tolerance": 100,
-      "interrupt_exist_connections": true
+      "interval": "10m",
+      "tolerance": 50
     }
   ],
   "route": {
@@ -370,26 +294,19 @@
         "tag": "geosite-geolocation-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-geolocation-cn.srs",
-        "update_interval": "1d"
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-geolocation-cn.srs"
       },
       {
         "tag": "geoip-cn",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
-        "update_interval": "1d"
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs"
       }
     ],
     "rules": [
       {
         "action": "sniff",
-        "sniffer": [
-          "http",
-          "tls",
-          "quic",
-          "dns"
-        ]
+        "sniffer": ["http", "tls", "quic", "dns"]
       },
       {
         "type": "logical",
@@ -410,6 +327,11 @@
         "outbound": "Direct"
       },
       {
+        "domain_suffix": ["local", "lan", "home", "internal", "corp", "home.arpa"],
+        "action": "route",
+        "outbound": "Direct"
+      },
+      {
         "network": "icmp",
         "action": "resolve"
       },
@@ -424,88 +346,62 @@
         "outbound": "Proxy"
       },
       {
-        "rule_set": [
-          "AI"
-        ],
+        "domain_suffix": ["copilot.microsoft.com"],
         "action": "route",
         "outbound": "AI"
       },
       {
-        "rule_set": [
-          "YouTube"
-        ],
+        "rule_set": ["AI"],
+        "action": "route",
+        "outbound": "AI"
+      },
+      {
+        "rule_set": ["YouTube"],
         "action": "route",
         "outbound": "YouTube"
       },
       {
-        "rule_set": [
-          "Google"
-        ],
+        "rule_set": ["Google"],
         "action": "route",
         "outbound": "Google"
       },
       {
-        "rule_set": [
-          "Microsoft",
-          "OneDrive",
-          "Github"
-        ],
+        "rule_set": ["Microsoft", "OneDrive", "Github"],
         "action": "route",
         "outbound": "Microsoft"
       },
       {
-        "rule_set": [
-          "Twitter",
-          "Facebook",
-          "TikTok",
-          "Instagram"
-        ],
+        "rule_set": ["Twitter", "Facebook", "TikTok", "Instagram"],
         "action": "route",
         "outbound": "Social"
       },
       {
-        "rule_set": [
-          "Bahamut",
-          "Netflix",
-          "Disney",
-          "PrimeVideo",
-          "HBO"
-        ],
+        "rule_set": ["Bahamut", "Netflix", "Disney", "PrimeVideo", "HBO"],
         "action": "route",
         "outbound": "Streaming"
       },
       {
-        "rule_set": [
-          "Telegram"
-        ],
+        "rule_set": ["Telegram"],
         "action": "route",
         "outbound": "Telegram"
       },
       {
-        "rule_set": [
-          "Emby"
-        ],
+        "rule_set": ["Emby"],
         "action": "route",
         "outbound": "Emby"
       },
       {
-        "rule_set": [
-          "Spotify"
-        ],
+        "rule_set": ["Spotify"],
         "action": "route",
         "outbound": "Spotify"
       },
       {
-        "rule_set": [
-          "Apple"
-        ],
+        "rule_set": ["Apple"],
         "action": "route",
         "outbound": "Apple"
       },
       {
-        "rule_set": [
-          "Proxy"
-        ],
+        "rule_set": ["Proxy"],
         "action": "route",
         "outbound": "Proxy"
       },
@@ -513,17 +409,20 @@
         "action": "resolve"
       },
       {
-        "rule_set": [
-          "geosite-geolocation-cn",
-          "geoip-cn"
-        ],
+        "ip_is_private": true,
+        "action": "route",
+        "outbound": "Direct"
+      },
+      {
+        "rule_set": ["geosite-geolocation-cn", "geoip-cn"],
         "action": "route",
         "outbound": "Direct"
       }
     ],
     "auto_detect_interface": true,
     "default_domain_resolver": "ali-udp",
-    "final": "Proxy"
+    "final": "Proxy",
+    "default_http_client": "default"
   },
   "log": {
     "disabled": false,
@@ -534,16 +433,14 @@
   "http_clients": [
     {
       "tag": "default",
-      "version": 2,
-      "detour": "RuleSet",
-      "stream_receive_window": 0,
-      "connection_receive_window": 0
+      "detour": "RuleSet"
     }
   ],
   "experimental": {
     "cache_file": {
       "enabled": true,
-      "store_fakeip": true
+      "store_fakeip": true,
+      "store_dns": true
     },
     "clash_api": {
       "default_mode": "规则模式",
@@ -563,11 +460,7 @@
     {
       "type": "tun",
       "tag": "tun",
-      "address": [
-        "172.18.0.1/30",
-        "fdfe:dcba:9876::1/126"
-      ],
-      "mtu": 1500,
+      "address": ["172.18.0.1/30", "fdfe:dcba:9876::1/126"],
       "platform": {
         "http_proxy": {
           "enabled": true,
