@@ -42,6 +42,19 @@
         "server": "local"
       },
       {
+        "clash_mode": "Direct",
+        "server": "direct-dns"
+      },
+      {
+        "clash_mode": "Global",
+        "query_type": ["A", "AAAA"],
+        "server": "fakeip"
+      },
+      {
+        "clash_mode": "Global",
+        "server": "proxy-dns"
+      },
+      {
         "rule_set": "cn-site",
         "server": "direct-dns"
       },
@@ -101,7 +114,7 @@
   "http_clients": [
     {
       "tag": "rules",
-      "detour": "SG-jgw tuic"
+      "detour": "节点选择"
     }
   ],
   "route": {
@@ -118,11 +131,23 @@
         "outbound": "直连"
       },
       {
-        "rule_set": ["private-ip", "private-site", "cn-site", "cn-ip"],
+        "rule_set": ["private-ip", "private-site"],
         "outbound": "直连"
       },
       {
         "domain_suffix": ["local", "lan", "home", "internal", "home.arpa"],
+        "outbound": "直连"
+      },
+      {
+        "clash_mode": "Direct",
+        "outbound": "直连"
+      },
+      {
+        "clash_mode": "Global",
+        "outbound": "节点选择"
+      },
+      {
+        "rule_set": ["cn-site", "cn-ip"],
         "outbound": "直连"
       },
       {
@@ -176,7 +201,8 @@
     },
     "clash_api": {
       "external_controller": "127.0.0.1:9090",
-      "external_ui": "ui"
+      "external_ui": "ui",
+      "default_mode": "Rule"
     }
   }
 }
