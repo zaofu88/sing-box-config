@@ -92,7 +92,8 @@
   ],
   "http_clients": [
     {
-      "tag": "rules"
+      "tag": "rules",
+      "detour": "SG-jgw tuic"
     }
   ],
   "route": {
