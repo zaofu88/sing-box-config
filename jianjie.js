@@ -44,7 +44,9 @@ const tags = nodes
   .map((p) => p.tag);
 if (!tags.length) throw new Error(`没有可用节点，请检查订阅: ${name}`);
 
-config.outbounds.find((o) => o.tag === "节点选择").outbounds = tags;
+const group = (tag) => config.outbounds.find((o) => o.tag === tag);
+group("节点选择").outbounds = ["自动选择", ...tags];
+group("自动选择").outbounds = tags;
 
 const isEndpoint = (p) => ["wireguard", "tailscale", "masque-client"].includes(p.type);
 config.outbounds.push(...nodes.filter((p) => !isEndpoint(p)));
