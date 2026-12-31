@@ -238,7 +238,6 @@
       "type": "selector",
       "outbounds": [
         "SG-jgw vless-ws-tls",
-        "HK-vless-reality-wawo",
         "HongKong",
         "United States",
         "Singapore",
